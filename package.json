@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "Talk naturally with a VRM avatar using OpenAI GPT-Realtime-2.1 mini over WebRTC.",
+  "description": "Talk naturally with a VRM avatar using OpenAI GPT-Realtime-2.1 over WebRTC.",
   "scripts": {
     "sync-avatar": "node scripts/sync-avatar.mjs",
     "predev": "npm run sync-avatar",

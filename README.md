@@ -1,6 +1,6 @@
 # RE:VOICE — Realtime VRM Avatar
 
-OpenAI `gpt-realtime-2.1-mini` と VRM を組み合わせた、リアルタイム音声会話アプリです。
+OpenAI `gpt-realtime-2.1` と VRM を組み合わせた、リアルタイム音声会話アプリです。
 ブラウザから話しかけるとアバターが音声で応答し、返答音声の強さに合わせて口が動きます。
 
 ![Node.js](https://img.shields.io/badge/Node.js-20.19%2B-72e1cd)
@@ -10,7 +10,7 @@ OpenAI `gpt-realtime-2.1-mini` と VRM を組み合わせた、リアルタイ�
 ## 主な機能
 
 - WebRTC による低遅延の音声入出力
-- OpenAI `gpt-realtime-2.1-mini` のネイティブ speech-to-speech
+- OpenAI `gpt-realtime-2.1` のネイティブ speech-to-speech
 - Semantic VAD による自然な発話区切りと割り込み
 - VRM 0.x / 1.0 の表示、ドラッグ＆ドロップ差し替え
 - ChatVRM の考え方を現行 API へ移植した自動瞬き、待機モーション、リップシンク
@@ -57,7 +57,7 @@ cp .env.example .env
 
 ```dotenv
 OPENAI_API_KEY=sk-...
-OPENAI_REALTIME_MODEL=gpt-realtime-2.1-mini
+OPENAI_REALTIME_MODEL=gpt-realtime-2.1
 PORT=3000
 ```
 
@@ -149,7 +149,7 @@ tailscale serve --https=8449 off
 - セッション生成エンドポイントには IP 単位の簡易レート制限があります。公開サービスでは認証、
   永続ストアを使った分散レート制限、安定した匿名化 safety identifier を追加してください。
 - Realtime API の利用料金とレート制限は
-  [`gpt-realtime-2.1-mini` のモデルページ](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini)
+  [`gpt-realtime-2.1` のモデルページ](https://developers.openai.com/api/docs/models/gpt-realtime-2.1)
   を確認してください。
 
 ## 開発

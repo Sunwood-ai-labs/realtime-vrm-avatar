@@ -78,7 +78,7 @@ export function App() {
         </a>
         <div className="model-plate">
           <span>ENGINE</span>
-          <strong>GPT-REALTIME-2.1 MINI</strong>
+          <strong>GPT-REALTIME-2.1</strong>
         </div>
         <div className={`air-sign ${connected ? "is-live" : ""}`}>
           <i />
