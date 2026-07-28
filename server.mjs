@@ -121,7 +121,7 @@ app.post(
 
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(join(root, "dist")));
-  app.get("*", (_request, response) => {
+  app.get("/{*splat}", (_request, response) => {
     response.sendFile(join(root, "dist", "index.html"));
   });
 } else {
