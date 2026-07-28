@@ -9,6 +9,9 @@ FROM dependencies AS build
 COPY index.html tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts ./
 COPY src ./src
 COPY public ./public
+COPY scripts/sync-avatar.mjs ./scripts/sync-avatar.mjs
+COPY vendor/asahino-tera-vrm/public/models/asahino-tera.vrm \
+  ./vendor/asahino-tera-vrm/public/models/asahino-tera.vrm
 RUN npm run build
 
 FROM node:24-alpine AS runtime

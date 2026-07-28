@@ -1,8 +1,16 @@
 # Third-party notices
 
-## ChatVRM sample avatar
+## Asahino Terra VRM
 
-`public/AvatarSample_B.vrm` and `public/idle_loop.vrma` are redistributed from
+The default avatar is sourced from the
+[Sunwood-ai-labs/asahino-tera-vrm](https://github.com/Sunwood-ai-labs/asahino-tera-vrm)
+Git submodule and is governed by the asset rights documented in that
+repository. The build syncs the model into `public/models/asahino-tera.vrm`;
+the binary is not duplicated in this repository's Git history.
+
+## ChatVRM idle animation
+
+`public/idle_loop.vrma` is redistributed from
 [pixiv/ChatVRM](https://github.com/pixiv/ChatVRM), an MIT-licensed
 demonstration project by pixiv Inc.
 

@@ -25,7 +25,7 @@ export function AvatarStage({
     const stage = new VrmStage(canvasRef.current, setLoadState);
     stageRef.current = stage;
     onStageReady?.(stage);
-    void stage.loadUrl("/AvatarSample_B.vrm");
+    void stage.loadUrl("/models/asahino-tera.vrm", "asahino-tera.vrm");
     return () => {
       stage.dispose();
       stageRef.current = null;

@@ -1,0 +1,3 @@
+[submodule "vendor/asahino-tera-vrm"]
+	path = vendor/asahino-tera-vrm
+	url = https://github.com/Sunwood-ai-labs/asahino-tera-vrm.git

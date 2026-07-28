@@ -5,7 +5,10 @@
   "type": "module",
   "description": "Talk naturally with a VRM avatar using OpenAI GPT-Realtime-2.1 mini over WebRTC.",
   "scripts": {
+    "sync-avatar": "node scripts/sync-avatar.mjs",
+    "predev": "npm run sync-avatar",
     "dev": "node --watch server.mjs",
+    "prebuild": "npm run sync-avatar",
     "build": "tsc -b && vite build",
     "start": "node server.mjs",
     "lint": "eslint .",

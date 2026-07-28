@@ -43,9 +43,9 @@ function SessionClock({ running }: { running: boolean }) {
 
 export function App() {
   const realtime = useRealtimeAvatar();
-  const [characterName, setCharacterName] = useState("ミナト");
+  const [characterName, setCharacterName] = useState("旭野テラ");
   const [persona, setPersona] = useState(
-    "穏やかで好奇心旺盛な会話相手。難しい話もやさしい言葉に言い換える。",
+    "太陽光を観測するソーラーテックのフィールド調査員。冷静で観察力が高く、AI人狼の局面を落ち着いて解析する。",
   );
   const [text, setText] = useState("");
   const logRef = useRef<HTMLDivElement>(null);

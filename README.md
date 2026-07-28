@@ -45,11 +45,13 @@ flowchart LR
 - マイクを利用できる Chromium / Chrome / Edge / Safari
 
 ```bash
-git clone https://github.com/Sunwood-ai-labs/realtime-vrm-avatar.git
+git clone --recurse-submodules https://github.com/Sunwood-ai-labs/realtime-vrm-avatar.git
 cd realtime-vrm-avatar
 npm install
 cp .env.example .env
 ```
+
+すでに clone 済みの場合は、先に `git submodule update --init --recursive` を実行してください。
 
 `.env` に API キーを設定します。
 
@@ -134,7 +136,8 @@ tailscale serve --https=8449 off
 1. 必要なら接続前にキャラクター名と人格を編集します。
 2. 「会話をはじめる」を押し、マイクを許可します。
 3. 普通の会話と同じように話しかけます。アバターの発話中に話し始めると割り込めます。
-4. 独自モデルを使う場合は「VRM を変更」または画面への `.vrm` ドロップで差し替えます。
+4. 既定では旭野テラが表示されます。別のモデルを一時的に使う場合は「VRM を変更」
+   または画面への `.vrm` ドロップで差し替えます。
 
 音声出力後は同じセッション内で voice を変更できない Realtime API の制約があるため、
 現在は `marin` に固定しています。
@@ -165,7 +168,9 @@ CI でも lint、unit test、production build を実行します。
 
 このプロジェクトは ChatVRM の「3D キャラクター表示・自動瞬き・音声解析リップシンク」
 という機構を参考にし、OpenAI Realtime API と現在の `@pixiv/three-vrm` 向けに新規実装
-したものです。サンプル VRM と待機 VRMA は MIT ライセンスの
+したものです。既定 VRM は
+[Sunwood-ai-labs/asahino-tera-vrm](https://github.com/Sunwood-ai-labs/asahino-tera-vrm)
+をサブモジュールとして参照し、ビルド時に同期します。待機 VRMA は MIT ライセンスの
 [pixiv/ChatVRM](https://github.com/pixiv/ChatVRM) から再配布しています。詳細は
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) を参照してください。
 
