@@ -74,6 +74,61 @@ npm run build
 NODE_ENV=production npm start
 ```
 
+## Docker Compose + Tailscale へデプロイ
+
+この構成はアプリのコンテナを `127.0.0.1:3210` のみにバインドし、ホストの
+[Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) が HTTPS を終端します。
+アプリのポートは LAN やインターネットへ直接公開されません。
+
+前提:
+
+- Docker Engine / Docker Desktop と `docker compose`
+- Tailscale にログイン済みのホスト
+- HTTPS が有効な tailnet
+- `OPENAI_API_KEY` を設定した `.env`
+
+Windows PowerShell では、同梱スクリプトでビルド、ヘルスチェック、Serve 設定まで実行できます。
+
+```powershell
+./scripts/deploy-tailscale.ps1
+```
+
+既定では次の経路になります。
+
+```text
+https://<device>.<tailnet>.ts.net:8449
+  → Tailscale Serve
+  → http://127.0.0.1:3210
+  → Docker container :3000
+```
+
+手動で実行する場合:
+
+```powershell
+docker compose up -d --build --wait
+tailscale serve --bg --https=8449 http://127.0.0.1:3210
+```
+
+状態確認:
+
+```powershell
+docker compose ps
+docker compose logs --tail 100 app
+tailscale serve status
+```
+
+アプリだけ停止する場合:
+
+```powershell
+docker compose down
+```
+
+Tailscale Serve のこのポートも停止する場合:
+
+```powershell
+tailscale serve --https=8449 off
+```
+
 ## 使い方
 
 1. 必要なら接続前にキャラクター名と人格を編集します。

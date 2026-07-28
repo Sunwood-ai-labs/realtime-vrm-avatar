@@ -22,3 +22,4 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build
+      - run: docker build --tag revoice:test .
