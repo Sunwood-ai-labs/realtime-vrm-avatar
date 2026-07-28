@@ -2,7 +2,7 @@
 
 ## ChatVRM sample avatar
 
-`public/AvatarSample_B.vrm` is redistributed from
+`public/AvatarSample_B.vrm` and `public/idle_loop.vrma` are redistributed from
 [pixiv/ChatVRM](https://github.com/pixiv/ChatVRM), an MIT-licensed
 demonstration project by pixiv Inc.
 

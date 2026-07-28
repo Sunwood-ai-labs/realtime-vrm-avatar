@@ -5,6 +5,12 @@ import {
   VRMLoaderPlugin,
   VRMUtils,
 } from "@pixiv/three-vrm";
+import {
+  createVRMAnimationClip,
+  VRMAnimation,
+  VRMAnimationLoaderPlugin,
+  VRMLookAtQuaternionProxy,
+} from "@pixiv/three-vrm-animation";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
@@ -32,6 +38,7 @@ export class VrmStage {
   private analyser: AnalyserNode | null = null;
   private audioContext: AudioContext | null = null;
   private audioSource: MediaStreamAudioSourceNode | null = null;
+  private mixer: THREE.AnimationMixer | null = null;
   private samples = new Float32Array(1024);
   private mouthLevel = 0;
   private nextBlinkAt = performance.now() + 1800;
@@ -111,6 +118,7 @@ export class VrmStage {
       if (!nextVrm) throw new Error("VRM データを読み込めませんでした。");
 
       if (this.vrm) {
+        this.mixer?.stopAllAction();
         this.scene.remove(this.vrm.scene);
         VRMUtils.deepDispose(this.vrm.scene);
       }
@@ -124,6 +132,7 @@ export class VrmStage {
 
       this.vrm = nextVrm;
       this.scene.add(nextVrm.scene);
+      await this.loadIdleAnimation(nextVrm);
       this.frameAvatar();
       this.onLoadState({ status: "ready", name });
     } catch (error) {
@@ -193,6 +202,32 @@ export class VrmStage {
     this.controls.update();
   }
 
+  private async loadIdleAnimation(vrm: VRM) {
+    try {
+      const loader = new GLTFLoader();
+      loader.register((parser) => new VRMAnimationLoaderPlugin(parser));
+      const gltf = await loader.loadAsync("/idle_loop.vrma");
+      const animations = gltf.userData.vrmAnimations as
+        | VRMAnimation[]
+        | undefined;
+      if (!animations?.[0]) return;
+      if (vrm.lookAt) {
+        const proxy = new VRMLookAtQuaternionProxy(vrm.lookAt);
+        proxy.name = "VRMLookAtQuaternionProxy";
+        vrm.scene.add(proxy);
+      }
+      const clip = createVRMAnimationClip(animations[0], vrm);
+      this.mixer = new THREE.AnimationMixer(vrm.scene);
+      const action = this.mixer.clipAction(clip);
+      action.setLoop(THREE.LoopRepeat, Infinity);
+      action.play();
+      this.mixer.update(0);
+    } catch (error) {
+      console.warn("Idle animation could not be loaded:", error);
+      this.mixer = null;
+    }
+  }
+
   private resize() {
     const canvas = this.renderer.domElement;
     const parent = canvas.parentElement;
@@ -248,8 +283,7 @@ export class VrmStage {
     this.updateBlink(now);
 
     if (this.vrm) {
-      this.vrm.scene.position.y = Math.sin(this.elapsed * 1.45) * 0.004;
-      this.vrm.scene.rotation.y = Math.sin(this.elapsed * 0.32) * 0.012;
+      this.mixer?.update(delta);
       this.vrm.update(delta);
     }
     this.renderer.render(this.scene, this.camera);

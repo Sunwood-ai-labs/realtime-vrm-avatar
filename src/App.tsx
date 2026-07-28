@@ -26,10 +26,7 @@ function LevelBars({ active }: { active: boolean }) {
 function SessionClock({ running }: { running: boolean }) {
   const [seconds, setSeconds] = useState(0);
   useEffect(() => {
-    if (!running) {
-      setSeconds(0);
-      return;
-    }
+    if (!running) return;
     const started = Date.now();
     const timer = window.setInterval(
       () => setSeconds(Math.floor((Date.now() - started) / 1000)),
@@ -99,7 +96,10 @@ export function App() {
           <section className="status-card">
             <div className="status-heading">
               <span>SESSION / 01</span>
-              <SessionClock running={connected} />
+              <SessionClock
+                key={connected ? "running" : "stopped"}
+                running={connected}
+              />
             </div>
             <div className="phase-readout">
               <span className={`phase-dot phase-${realtime.phase}`} />
