@@ -18,6 +18,36 @@ const INITIAL_MESSAGE: ConversationMessage = {
   timestamp: Date.now(),
 };
 
+async function requestMicrophone(): Promise<MediaStream> {
+  let timedOut = false;
+  let timer = 0;
+  const request = navigator.mediaDevices.getUserMedia({
+    audio: {
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true,
+    },
+  });
+  request.then((stream) => {
+    if (timedOut) stream.getTracks().forEach((track) => track.stop());
+  });
+  const timeout = new Promise<never>((_, reject) => {
+    timer = window.setTimeout(() => {
+      timedOut = true;
+      reject(
+        new Error(
+          "マイクの許可を確認できませんでした。ブラウザのマイク許可を有効にして、もう一度お試しください。",
+        ),
+      );
+    }, 15_000);
+  });
+  try {
+    return await Promise.race([request, timeout]);
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 export function useRealtimeAvatar() {
   const [phase, setPhase] = useState<RealtimePhase>("idle");
   const [messages, setMessages] = useState<ConversationMessage[]>([
@@ -110,13 +140,7 @@ export function useRealtimeAvatar() {
       setPhase("connecting");
 
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true,
-          },
-        });
+        const stream = await requestMicrophone();
         localStreamRef.current = stream;
 
         const peer = new RTCPeerConnection();
